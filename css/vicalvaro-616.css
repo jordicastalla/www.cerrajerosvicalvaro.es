@@ -88,6 +88,11 @@ h3 { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.2; }
 .vc-marca__nombre { font: 700 1.0625rem/1.05 var(--vc-titulares); text-transform: uppercase; }
 .vc-marca__nombre span { display: block; color: var(--vc-carmesi); font-size: 1.25em; }
 .vc-pie-pagina .vc-marca__nombre span { color: var(--vc-groc-portada); }
+@media (max-width: 23.4rem) {
+  .vc-cabecera .vc-marca { gap: 0.5rem; }
+  .vc-cabecera .vc-marca img { width: 60px; }
+  .vc-cabecera .vc-marca__nombre { font-size: 0.875rem; }
+}
 .vc-cabecera__llamada { display: none; }
 
 .vc-boton-menu {
@@ -182,6 +187,7 @@ h3 { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.2; }
 .vc-encuadre { width: 100%; height: 100%; object-fit: cover; object-position: 75% 20%; }
 .vc-vineta-img--pegatina { aspect-ratio: 3 / 2; grid-template-columns: auto auto; justify-content: space-evenly; align-items: center; padding: 0.75rem; }
 .vc-vineta-img--heroina { aspect-ratio: auto; place-items: end center; padding: 1.25rem 1rem 0; }
+.vc-vineta-img--heroina > .vc-onomatopeya { position: absolute; right: 2%; top: 3%; width: 31%; font-size: clamp(1.1rem, 0.8rem + 1.1vw, 1.7rem); }
 .vc-heroina { position: relative; z-index: 1; width: 100%; max-width: 380px; object-fit: contain; filter: drop-shadow(5px 5px 0 var(--vc-tinta)); }
 
 /* Pegatinas recortadas (transparencia real: sin mezclas ni fondos añadidos). */
