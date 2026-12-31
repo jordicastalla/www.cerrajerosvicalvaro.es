@@ -8,15 +8,22 @@ RewriteRule ^(.*)$ https://cerrajerosvicalvaro.es/$1 [R=301,L]
 # Servicios antiguos
 RewriteRule ^servicios/apertura-de-puertas-por-cerrajeros-vicalvaro/?$ /apertura-de-puertas/ [R=301,L]
 RewriteRule ^servicios/cambio-e-instalacion-de-cerraduras-de-seguridad-por-cerrajeros-vicalvaro/?$ /cambio-cerraduras-bombines/ [R=301,L]
+RewriteRule ^servicios/cambio-de-bombines-y-cilindros-en-cerraduras-vicalvaro/?$ /cambio-cerraduras-bombines/ [R=301,L]
 
 # Contacto antiguo
 RewriteRule ^contactar\.html$ /contacto/ [R=301,L]
+
+# Páginas legales antiguas
+RewriteRule ^legal/aviso-legal(/|\.html)?$ /aviso-legal.html [R=301,L]
+RewriteRule ^legal/politica-privacidad-legal(/|\.html)?$ /politica-privacidad.html [R=301,L]
+RewriteRule ^legal/politica-cookies-legal(/|\.html)?$ /politica-cookies.html [R=301,L]
 
 # Artículos del blog (SIEMPRE antes de /blog/)
 RewriteRule ^blog/cerrajeros-para-comunidades-de-vecinos-en-madrid-servicios-mas-solicitados-vicalvaro/?$ /valderrivas/ [R=301,L]
 RewriteRule ^blog/como-evitar-robos-en-pisos-y-chalets-de-madrid-reforzando-la-cerradura-vicalvaro/?$ /cerrojos-seguridad/ [R=301,L]
 RewriteRule ^blog/cuanto-tarda-un-cerrajero-urgente-en-llegar-en-madrid-vicalvaro/?$ / [R=301,L]
 RewriteRule ^blog/que-hacer-si-la-llave-se-rompe-dentro-de-la-cerradura-en-madrid-vicalvaro/?$ /apertura-de-puertas/ [R=301,L]
+RewriteRule ^blog/cerraduras-inteligentes-en-madrid-ventajas-inconvenientes-y-precio-vicalvaro/?$ /cambio-cerraduras-bombines/ [R=301,L]
 
 # Índice del blog (al final)
 RewriteRule ^blog/?$ / [R=301,L]
