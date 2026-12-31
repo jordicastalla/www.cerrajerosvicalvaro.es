@@ -1,6 +1,6 @@
 /* ==========================================================================
    Cerrajeros Vicálvaro · hoja única «Escarlata 616»
-   Al editar este archivo, sube el número de versión (?v=1) en los HTML:
+   Al editar este archivo, sube el número de versión (?v=) en los HTML:
    el servidor lo guarda en caché un año.
    ========================================================================== */
 
@@ -49,6 +49,8 @@ body {
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; }
 img { display: block; max-width: 100%; height: auto; }
+picture { display: contents; }
+source { display: none; }
 a { color: inherit; text-decoration-thickness: 2px; text-decoration-color: var(--vc-carmesi); text-underline-offset: 3px; }
 a:hover { background: var(--vc-groc-portada); color: var(--vc-tinta); }
 :focus-visible { outline: 3px solid var(--vc-cian-94); outline-offset: 3px; }
@@ -82,7 +84,7 @@ h3 { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.2; }
 .vc-cabecera__fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; }
 .vc-marca { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; }
 .vc-marca:hover { background: none; }
-.vc-marca img { width: 80px; height: auto; }
+.vc-marca img { width: 78px; height: auto; }
 .vc-marca__nombre { font: 700 1.0625rem/1.05 var(--vc-titulares); text-transform: uppercase; }
 .vc-marca__nombre span { display: block; color: var(--vc-carmesi); font-size: 1.25em; }
 .vc-pie-pagina .vc-marca__nombre span { color: var(--vc-groc-portada); }
@@ -172,10 +174,25 @@ h3 { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.2; }
 
 .vc-cartela { display: inline-block; padding: 0.4rem 0.75rem; border: 2px solid var(--vc-tinta); background: var(--vc-groc-portada); font-weight: 500; font-size: 0.9375rem; line-height: 1.35; }
 
-/* Hueco de ilustración. Al insertar el <img> de la fase 2, la onomatopeya pasa sola a la esquina. */
+/* Viñetas ilustradas: --escena (imagen a sangre), --pegatina (recorte sobre fondo de color), --heroina. */
 .vc-vineta-img { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border: var(--vc-trazo); box-shadow: var(--vc-sombra); overflow: hidden; background: repeating-conic-gradient(from 3deg at 50% 50%, rgb(255 255 255 / 0.28) 0 6deg, transparent 6deg 14deg), var(--vc-cian-94); }
 .vc-vineta-img::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgb(14 15 20 / 0.28) 1.6px, transparent 1.9px) 0 0 / 10px 10px; -webkit-mask-image: linear-gradient(20deg, #000, transparent 55%); mask-image: linear-gradient(20deg, #000, transparent 55%); pointer-events: none; }
-.vc-vineta-img > img { width: 100%; height: 100%; object-fit: cover; }
+.vc-vineta-img--escena { background: var(--vc-asfalt); }
+.vc-vineta-img--escena::after { content: none; }
+.vc-encuadre { width: 100%; height: 100%; object-fit: cover; object-position: 75% 20%; }
+.vc-vineta-img--pegatina { aspect-ratio: 3 / 2; grid-template-columns: auto auto; justify-content: space-evenly; align-items: center; padding: 0.75rem; }
+.vc-vineta-img--heroina { aspect-ratio: auto; place-items: end center; padding: 1.25rem 1rem 0; }
+.vc-heroina { position: relative; z-index: 1; width: 100%; max-width: 380px; object-fit: contain; filter: drop-shadow(5px 5px 0 var(--vc-tinta)); }
+
+/* Pegatinas recortadas (transparencia real: sin mezclas ni fondos añadidos). */
+.vc-pegatina { position: relative; z-index: 1; width: clamp(8.25rem, 17vw, 13.75rem); object-fit: contain; filter: drop-shadow(3px 3px 0 var(--vc-tinta)); transition: transform 0.12s steps(2), filter 0.12s steps(2); }
+.vc-pegatina--oscuro { filter: drop-shadow(3px 3px 0 var(--vc-cian-94)); }
+.vc-pegatina--deco { width: 6rem; }
+.vc-con-pegatina { display: grid; gap: 1rem 2rem; align-items: center; }
+.vc-con-pegatina > picture > img { order: -1; }
+.vc-con-pegatina--final > picture > img { order: 0; }
+.vc-con-pegatina__texto { display: grid; gap: 1rem; max-width: 46rem; min-width: 0; }
+.vc-con-pegatina--intro { margin-bottom: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); }
 .vc-vineta-img--carmesi { background: repeating-conic-gradient(from 8deg at 36% 62%, rgb(255 210 31 / 0.55) 0 5deg, transparent 5deg 15deg), var(--vc-carmesi); }
 .vc-vineta-img--groc { background: repeating-conic-gradient(from 0deg at 60% 40%, rgb(255 255 255 / 0.6) 0 6deg, transparent 6deg 13deg), var(--vc-groc-portada); }
 .vc-vineta-img--asfalt { background: repeating-conic-gradient(from 5deg at 50% 78%, rgb(0 149 217 / 0.6) 0 5deg, transparent 5deg 14deg), var(--vc-asfalt); }
@@ -185,7 +202,17 @@ h3 { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.2; }
 .vc-onomatopeya::before { inset: 0; background: var(--vc-tinta); }
 .vc-onomatopeya::after { inset: 7px 9px; background: var(--vc-groc-portada); }
 .vc-vineta-img--groc .vc-onomatopeya::after { background: var(--vc-blanco-vineta); }
-.vc-vineta-img:has(img) > .vc-onomatopeya { position: absolute; right: 2%; bottom: 3%; width: 38%; font-size: clamp(1.1rem, 0.9rem + 1vw, 1.7rem); }
+.vc-vineta-img--escena > .vc-onomatopeya { position: absolute; left: 2%; bottom: 3%; width: 36%; font-size: clamp(1.1rem, 0.9rem + 1vw, 1.7rem); }
+.vc-vineta-img--pegatina > .vc-onomatopeya { width: clamp(8rem, 16vw, 12rem); font-size: clamp(1.4rem, 1rem + 1.1vw, 2.2rem); }
+@media (max-width: 47.99rem) {
+  .vc-pegatina--ornamento { display: none; }
+  .vc-heroina { max-width: 260px; }
+}
+@media (min-width: 48rem) {
+  .vc-con-pegatina { grid-template-columns: minmax(0, 1fr) auto; }
+  .vc-con-pegatina > picture > img { order: 0; }
+  .vc-con-pegatina > .vc-con-pegatina__texto + picture > .vc-pegatina { width: 10rem; }
+}
 
 /* 6. Cinta de barrios (texto decorativo generado: no repite palabras clave en el HTML) */
 .vc-cinta-90s { overflow: hidden; border-block: var(--vc-trazo); background: var(--vc-groc-portada); white-space: nowrap; font: 700 0.9375rem/1 var(--vc-titulares); }
@@ -208,8 +235,7 @@ h3 { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.2; }
 .vc-ventajas li::before { content: ""; flex: none; width: 0.7rem; height: 0.7rem; margin-top: 0.5rem; background: var(--vc-carmesi); border: 2px solid var(--vc-tinta); transform: rotate(45deg); }
 
 .vc-escena { position: relative; align-self: center; margin-right: 6px; }
-.vc-escena .vc-vineta-img { aspect-ratio: 5 / 4; }
-.vc-escena .vc-vineta-img > .vc-emblema { position: relative; z-index: 1; width: 90%; height: auto; object-fit: contain; }
+.vc-escena .vc-encuadre { object-position: 88% 20%; }
 .vc-sello { position: absolute; z-index: 2; display: grid; place-content: center; text-align: center; border: var(--vc-trazo); background: var(--vc-groc-portada); }
 .vc-sello--aniversario { left: -0.4rem; bottom: -1.2rem; padding: 0.55rem 0.8rem; transform: rotate(-4deg); font: 500 0.6875rem/1.35 var(--vc-datos); }
 .vc-sello--aniversario b { display: block; font: 400 1.7rem/1 var(--vc-sfx); }
@@ -221,7 +247,7 @@ h3 { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.2; }
 .vc-migas li { padding-block: 0.25rem; }
 
 @media (max-width: 47.99rem) {
-  .vc-portada .vc-vineta-img { aspect-ratio: 16 / 10; }
+  .vc-portada .vc-vineta-img--escena, .vc-portada .vc-vineta-img--pegatina { aspect-ratio: 16 / 10; }
 }
 @media (min-width: 48rem) and (max-width: 59.99rem) {
   .vc-portada--inicio h1 { font-size: 2.9rem; }
@@ -241,17 +267,21 @@ h3 { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.2; }
 .vc-articulo .vc-tira > li { box-shadow: var(--vc-sombra); }
 
 .vc-rejilla-vinetas { display: grid; gap: var(--vc-calle); }
-.vc-tarjeta-servicio, .vc-tarjeta-barrio { position: relative; display: grid; align-content: start; gap: 0.6rem; padding: 5.4rem 1.4rem 1.6rem; border: var(--vc-trazo); background: var(--vc-blanco-vineta); box-shadow: var(--vc-sombra); transition: transform 90ms steps(2), box-shadow 90ms steps(2); }
+.vc-tarjeta-servicio, .vc-tarjeta-barrio { position: relative; display: grid; align-content: start; gap: 0.6rem; padding: 1.4rem 1.4rem 1.6rem; border: var(--vc-trazo); background: var(--vc-blanco-vineta); box-shadow: var(--vc-sombra); transition: transform 90ms steps(2), box-shadow 90ms steps(2); }
 .vc-tarjeta-servicio { background: linear-gradient(transparent 1rem, var(--vc-blanco-vineta) 5rem), radial-gradient(circle, var(--vc-carmesi) 2.4px, transparent 2.8px) 0 0 / 12px 12px, var(--vc-blanco-vineta); }
-.vc-tarjeta-barrio { background: linear-gradient(transparent 1rem, var(--vc-cian-94) 5rem), radial-gradient(circle, var(--vc-tinta) 2.2px, transparent 2.6px) 0 0 / 12px 12px, var(--vc-cian-94); }
+.vc-tarjeta-servicio .vc-pegatina { width: 5.25rem; margin-bottom: 0.4rem; }
+.vc-tarjeta-barrio { background: var(--vc-cian-94); padding-top: 0; }
+.vc-tarjeta-barrio .vc-encuadre { width: calc(100% + 2.8rem); max-width: none; height: auto; aspect-ratio: 16 / 9; margin: 0 -1.4rem 0.6rem; border-bottom: var(--vc-trazo); }
 .vc-tarjeta-servicio h3, .vc-tarjeta-barrio h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); text-transform: uppercase; }
 .vc-tarjeta-servicio a, .vc-tarjeta-barrio a { text-decoration-color: currentcolor; }
 .vc-tarjeta-servicio a:hover, .vc-tarjeta-barrio a:hover { background: none; }
 .vc-tarjeta-servicio a::after, .vc-tarjeta-barrio a::after { content: ""; position: absolute; inset: 0; }
 .vc-tarjeta-servicio::after, .vc-tarjeta-barrio::after { content: attr(data-vc-sfx); position: absolute; right: 0.9rem; top: 0.9rem; padding: 0.35rem 0.8rem; border: var(--vc-trazo); background: var(--vc-groc-portada); font: 400 1.6rem/1 var(--vc-sfx); transform: rotate(7deg) scale(0); transition: transform 120ms steps(3); pointer-events: none; }
+.vc-tarjeta-barrio::after { right: auto; left: 0.9rem; }
 @media (hover: hover) {
   .vc-tarjeta-servicio:hover, .vc-tarjeta-barrio:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--vc-tinta); }
   .vc-tarjeta-servicio:hover::after, .vc-tarjeta-barrio:hover::after { transform: rotate(7deg) scale(1); }
+  .vc-tarjeta-servicio:hover .vc-pegatina { transform: translate(-2px, -2px) rotate(-2deg); filter: drop-shadow(5px 5px 0 var(--vc-tinta)); }
 }
 .vc-tarjeta-servicio:focus-within::after, .vc-tarjeta-barrio:focus-within::after { transform: rotate(7deg) scale(1); }
 
@@ -269,13 +299,15 @@ h3 { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.2; }
 .vc-dos-columnas { display: grid; gap: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
 .vc-dos-columnas > * { min-width: 0; align-self: start; }
 .vc-pila { display: grid; gap: var(--vc-calle); }
-.vc-pila .vc-vineta-img { aspect-ratio: 16 / 9; }
-.vc-pila .vc-onomatopeya { width: min(66%, 17rem); font-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem); }
+.vc-pila .vc-vineta-img { aspect-ratio: 5 / 2; }
+.vc-pila .vc-pegatina { width: clamp(7.5rem, 14vw, 11rem); }
+.vc-pila .vc-onomatopeya { font-size: clamp(1.25rem, 0.9rem + 0.9vw, 1.75rem); }
 .vc-texto { display: grid; gap: 1rem; max-width: 42rem; }
 
 .vc-franja { background: var(--vc-blanco-vineta); border-block: var(--vc-trazo); }
 
 @media (min-width: 48rem) {
+  .vc-tarjeta-servicio .vc-pegatina { width: 8rem; }
   .vc-tira { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .vc-tira--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vc-rejilla-vinetas--servicios { grid-template-columns: repeat(12, minmax(0, 1fr)); }
@@ -342,6 +374,7 @@ h3 { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.2; }
 @media (min-width: 75rem) { .vc-pie-pagina { padding-bottom: 1.75rem; } }
 .vc-pie-pagina__rejilla { display: grid; gap: 2rem; }
 .vc-pie-pagina__marca { display: grid; gap: 1.1rem; justify-items: start; }
+.vc-sello-cuadrado { width: 5.5rem; border: var(--vc-trazo); box-shadow: 4px 4px 0 var(--vc-tinta); }
 .vc-pie-pagina__titulo { margin-bottom: 0.4rem; color: var(--vc-groc-portada); font: 700 0.9375rem/1.3 var(--vc-titulares); }
 .vc-pie-pagina ul { list-style: none; }
 .vc-pie-pagina li a, .vc-enlace-boton { display: inline-block; padding-block: 0.35rem; }

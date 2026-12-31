@@ -9,10 +9,10 @@
 <link rel="canonical" href="https://www.cerrajerosvicalvaro.es/">
 <link rel="preload" href="/css/fuentes/goldman-es.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/css/fuentes/familjen-grotesk-es.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/vicalvaro-616.css?v=1">
+<link rel="stylesheet" href="/css/vicalvaro-616.css?v=2">
 <script src="/js/consentimiento.js?v=2" defer></script>
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
+<link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta name="theme-color" content="#1E222D">
 <meta name="format-detection" content="telephone=no">
@@ -36,7 +36,7 @@
  "telephone": "+34919932680",
  "description": "Servicio de cerrajería a domicilio 24 horas en el distrito madrileño de Vicálvaro.",
  "image": "https://www.cerrajerosvicalvaro.es/img/compartir-cerrajeros-vicalvaro.jpg",
- "logo": "https://www.cerrajerosvicalvaro.es/img/emblema-cerrajeros-vicalvaro-960.webp",
+ "logo": "https://www.cerrajerosvicalvaro.es/img/logo-isotipo.webp",
  "address": {
   "@type": "PostalAddress",
   "addressLocality": "Madrid",
@@ -126,7 +126,7 @@
 <aside class="vc-grapa-superior" aria-label="Edición y códigos postales"><p class="vc-ancho"><span>NÚM. 75 · EDICIÓN VICÁLVARO · 1951–2026</span> <span>28032 / 28051 / 28052</span></p></aside>
 <header class="vc-cabecera">
 <div class="vc-ancho vc-cabecera__fila">
-<a class="vc-marca" href="/" aria-current="page"><img src="/img/emblema-cerrajeros-vicalvaro-160.webp" width="160" height="99" alt="">
+<a class="vc-marca" href="/" aria-current="page"><img src="/img/logo-isotipo-160.webp" width="160" height="98" alt="" aria-hidden="true" loading="eager">
 <span class="vc-marca__nombre">Cerrajeros <span>Vicálvaro</span></span></a>
 <div class="vc-cabecera__llamada"><a class="vc-boton-accion" href="tel:+34919932680" data-vc-origen="cabecera"><span class="vc-busca" aria-hidden="true"></span><span class="vc-boton-accion__texto">Llamar ahora <span class="vc-telefono">919 93 26 80</span></span></a></div>
 <button class="vc-boton-menu" type="button" popovertarget="vc-menu">Menú</button>
@@ -160,11 +160,10 @@
 </ul>
 </div>
 <div class="vc-escena">
-<figure class="vc-vineta-img">
-<!-- FASE 2 · heroína: sustituye <picture> por <img src="/img/heroina-cerrajera-vicalvaro.webp" width="1200" height="960" alt="Ilustración de cómic: cerrajera con ganzúas frente a una puerta de Vicálvaro" fetchpriority="high"> -->
-<picture class="vc-emblema">
-<source type="image/avif" srcset="/img/emblema-cerrajeros-vicalvaro-480.avif 480w, /img/emblema-cerrajeros-vicalvaro-960.avif 960w" sizes="(min-width: 60rem) 440px, 84vw">
-<img src="/img/emblema-cerrajeros-vicalvaro-480.webp" srcset="/img/emblema-cerrajeros-vicalvaro-480.webp 480w, /img/emblema-cerrajeros-vicalvaro-960.webp 960w" sizes="(min-width: 60rem) 440px, 84vw" width="960" height="593" alt="Emblema de Cerrajeros Vicálvaro: escudo rojo con ojo de cerradura y ganzúas en forma de alas" fetchpriority="high">
+<figure class="vc-vineta-img vc-vineta-img--escena">
+<picture>
+<source type="image/avif" srcset="/img/hero-vicalvaro-home-480.avif 480w, /img/hero-vicalvaro-home-800.avif 800w, /img/hero-vicalvaro-home-1200.avif 1200w, /img/hero-vicalvaro-home.avif 1600w" sizes="(min-width: 82rem) 660px, (min-width: 48rem) 54vw, 104vw">
+<img class="vc-encuadre" src="/img/hero-vicalvaro-home.webp" srcset="/img/hero-vicalvaro-home-480.webp 480w, /img/hero-vicalvaro-home-800.webp 800w, /img/hero-vicalvaro-home-1200.webp 1200w, /img/hero-vicalvaro-home.webp 1600w" sizes="(min-width: 82rem) 660px, (min-width: 48rem) 54vw, 104vw" width="1600" height="900" alt="Ilustración estilo cómic años 90 de heroína cerrajera frente a un portal histórico de Vicálvaro" loading="eager" fetchpriority="high">
 </picture>
 </figure>
 <p class="vc-sello vc-sello--24h" aria-hidden="true">24H</p>
@@ -175,9 +174,15 @@
 <div class="vc-cinta-90s" aria-hidden="true"><div class="vc-cinta-90s__pista"></div></div>
 <section class="vc-urgencias vc-tramo">
 <div class="vc-ancho">
-<div class="vc-intro">
+<div class="vc-con-pegatina vc-con-pegatina--intro">
+<div class="vc-con-pegatina__texto">
 <h2>Urgencias de cerrajería en Vicálvaro, de día y de noche</h2>
 <p>Es urgente no poder entrar, no poder cerrar o no saber quién tiene una copia de tu llave. Esto es lo que pasa desde que marcas el número.</p>
+</div>
+<picture>
+<source type="image/avif" srcset="/img/sticker-urgencias-24h-256.avif 256w, /img/sticker-urgencias-24h.avif 512w" sizes="(min-width: 48rem) 180px, 96px">
+<img class="vc-pegatina vc-pegatina--deco vc-pegatina--oscuro" src="/img/sticker-urgencias-24h.webp" srcset="/img/sticker-urgencias-24h-256.webp 256w, /img/sticker-urgencias-24h.webp 512w" sizes="(min-width: 48rem) 180px, 96px" width="512" height="512" alt="Buscapersonas y despertador de doble campana para atención urgente 24 horas" loading="lazy" decoding="async">
+</picture>
 </div>
 <ol class="vc-tira">
 <li><h3>Llamas y lo describes</h3><p>Calle, tipo de puerta y qué ha ocurrido: un portazo, una llave partida, un bombín que gira en vacío. Con eso el cerrajero sabe qué herramienta llevar.</p></li>
@@ -193,18 +198,34 @@
 </div>
 <div class="vc-rejilla-vinetas vc-rejilla-vinetas--servicios">
 <article class="vc-tarjeta-servicio" data-vc-sfx="¡CLACK!">
+<picture>
+<source type="image/avif" srcset="/img/sticker-apertura-256.avif 256w, /img/sticker-apertura.avif 512w" sizes="(min-width: 48rem) 128px, 84px">
+<img class="vc-pegatina vc-pegatina--deco" src="/img/sticker-apertura.webp" srcset="/img/sticker-apertura-256.webp 256w, /img/sticker-apertura.webp 512w" sizes="(min-width: 48rem) 128px, 84px" width="512" height="512" alt="" aria-hidden="true" loading="lazy" decoding="async">
+</picture>
 <h3><a href="/apertura-de-puertas/">Apertura de puertas</a></h3>
 <p>Llaves dentro, llave partida o cerradura bloqueada: primero se intenta abrir sin dañar la puerta.</p>
 </article>
 <article class="vc-tarjeta-servicio" data-vc-sfx="¡CLICK!">
+<picture>
+<source type="image/avif" srcset="/img/sticker-bombin-256.avif 256w, /img/sticker-bombin.avif 512w" sizes="(min-width: 48rem) 128px, 84px">
+<img class="vc-pegatina vc-pegatina--deco" src="/img/sticker-bombin.webp" srcset="/img/sticker-bombin-256.webp 256w, /img/sticker-bombin.webp 512w" sizes="(min-width: 48rem) 128px, 84px" width="512" height="512" alt="" aria-hidden="true" loading="lazy" decoding="async">
+</picture>
 <h3><a href="/cambio-cerraduras-bombines/">Cambio de cerraduras</a></h3>
 <p>Bombín nuevo tras una mudanza, una pérdida de llaves o un intento de robo.</p>
 </article>
 <article class="vc-tarjeta-servicio" data-vc-sfx="¡ZAS!">
+<picture>
+<source type="image/avif" srcset="/img/sticker-cerrojo-256.avif 256w, /img/sticker-cerrojo.avif 512w" sizes="(min-width: 48rem) 128px, 84px">
+<img class="vc-pegatina vc-pegatina--deco" src="/img/sticker-cerrojo.webp" srcset="/img/sticker-cerrojo-256.webp 256w, /img/sticker-cerrojo.webp 512w" sizes="(min-width: 48rem) 128px, 84px" width="512" height="512" alt="" aria-hidden="true" loading="lazy" decoding="async">
+</picture>
 <h3><a href="/cerrojos-seguridad/">Cerrojos de seguridad</a></h3>
 <p>Un segundo punto de cierre para puertas que dependen de una sola cerradura.</p>
 </article>
 <article class="vc-tarjeta-servicio" data-vc-sfx="¡CRAC!">
+<picture>
+<source type="image/avif" srcset="/img/sticker-cierre-256.avif 256w, /img/sticker-cierre.avif 512w" sizes="(min-width: 48rem) 128px, 84px">
+<img class="vc-pegatina vc-pegatina--deco" src="/img/sticker-cierre.webp" srcset="/img/sticker-cierre-256.webp 256w, /img/sticker-cierre.webp 512w" sizes="(min-width: 48rem) 128px, 84px" width="512" height="512" alt="" aria-hidden="true" loading="lazy" decoding="async">
+</picture>
 <h3><a href="/cierres-metalicos/">Cierres metálicos</a></h3>
 <p>Locales que no pueden abrir o no pueden cerrar: cerraduras de suelo, guías y lamas.</p>
 </article>
@@ -246,8 +267,11 @@
 <p>Para situarnos rápido, dinos la referencia más cercana: la plaza de Don Antonio de Andrés, o las estaciones de metro de Vicálvaro o San Cipriano. Trabajamos a domicilio.</p>
 </div>
 <div class="vc-pila">
-<figure class="vc-vineta-img vc-vineta-img--groc">
-<!-- FASE 2 · ilustración: <img src="/img/casco-antiguo-vicalvaro.webp" width="1200" height="675" alt="Viñeta de cómic: calle del casco antiguo de Vicálvaro con una puerta de madera" loading="lazy" decoding="async"> -->
+<figure class="vc-vineta-img vc-vineta-img--pegatina">
+<picture>
+<source type="image/avif" srcset="/img/sticker-farola-vicalvaro-256.avif 256w, /img/sticker-farola-vicalvaro.avif 512w" sizes="220px">
+<img class="vc-pegatina" src="/img/sticker-farola-vicalvaro.webp" srcset="/img/sticker-farola-vicalvaro-256.webp 256w, /img/sticker-farola-vicalvaro.webp 512w" sizes="220px" width="512" height="512" alt="Farola clásica y aldaba de latón del casco histórico de Vicálvaro en estilo cómic" loading="lazy" decoding="async">
+</picture>
 <span class="vc-onomatopeya" aria-hidden="true">¡TOC TOC!</span>
 </figure>
 <dl class="vc-ficha-distrito">
@@ -268,14 +292,26 @@
 </div>
 <div class="vc-rejilla-vinetas vc-rejilla-vinetas--barrios">
 <article class="vc-tarjeta-barrio" data-vc-sfx="¡CLICK!">
+<picture>
+<source type="image/avif" srcset="/img/barrio-valdebernardo-480.avif 480w, /img/barrio-valdebernardo-800.avif 800w, /img/barrio-valdebernardo-1200.avif 1200w, /img/barrio-valdebernardo.avif 1600w" sizes="(min-width: 82rem) 385px, (min-width: 48rem) 31vw, calc(100vw - 2rem)">
+<img class="vc-encuadre" src="/img/barrio-valdebernardo.webp" srcset="/img/barrio-valdebernardo-480.webp 480w, /img/barrio-valdebernardo-800.webp 800w, /img/barrio-valdebernardo-1200.webp 1200w, /img/barrio-valdebernardo.webp 1600w" sizes="(min-width: 82rem) 385px, (min-width: 48rem) 31vw, calc(100vw - 2rem)" width="1600" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async">
+</picture>
 <h3><a href="/valdebernardo/">Valdebernardo</a></h3>
 <p>Viviendas de los años 90, puertas blindadas y garajes.</p>
 </article>
 <article class="vc-tarjeta-barrio" data-vc-sfx="¡CRAC!">
+<picture>
+<source type="image/avif" srcset="/img/barrio-valderrivas-480.avif 480w, /img/barrio-valderrivas-800.avif 800w, /img/barrio-valderrivas-1200.avif 1200w, /img/barrio-valderrivas.avif 1600w" sizes="(min-width: 82rem) 385px, (min-width: 48rem) 31vw, calc(100vw - 2rem)">
+<img class="vc-encuadre" src="/img/barrio-valderrivas.webp" srcset="/img/barrio-valderrivas-480.webp 480w, /img/barrio-valderrivas-800.webp 800w, /img/barrio-valderrivas-1200.webp 1200w, /img/barrio-valderrivas.webp 1600w" sizes="(min-width: 82rem) 385px, (min-width: 48rem) 31vw, calc(100vw - 2rem)" width="1600" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async">
+</picture>
 <h3><a href="/valderrivas/">Valderrivas</a></h3>
 <p>Comunidades de vecinos, portales y puertas acorazadas.</p>
 </article>
 <article class="vc-tarjeta-barrio" data-vc-sfx="¡ZAS!">
+<picture>
+<source type="image/avif" srcset="/img/barrio-el-canaveral-480.avif 480w, /img/barrio-el-canaveral-800.avif 800w, /img/barrio-el-canaveral-1200.avif 1200w, /img/barrio-el-canaveral.avif 1600w" sizes="(min-width: 82rem) 385px, (min-width: 48rem) 31vw, calc(100vw - 2rem)">
+<img class="vc-encuadre" src="/img/barrio-el-canaveral.webp" srcset="/img/barrio-el-canaveral-480.webp 480w, /img/barrio-el-canaveral-800.webp 800w, /img/barrio-el-canaveral-1200.webp 1200w, /img/barrio-el-canaveral.webp 1600w" sizes="(min-width: 82rem) 385px, (min-width: 48rem) 31vw, calc(100vw - 2rem)" width="1600" height="900" alt="" aria-hidden="true" loading="lazy" decoding="async">
+</picture>
 <h3><a href="/el-canaveral/">El Cañaveral</a></h3>
 <p>Obra nueva, llave de obra y trasteros.</p>
 </article>
@@ -331,9 +367,10 @@
 <div class="vc-ancho">
 <div class="vc-pie-pagina__rejilla">
 <div class="vc-pie-pagina__marca">
-<a class="vc-marca" href="/"><img src="/img/emblema-cerrajeros-vicalvaro-160.webp" width="160" height="99" alt="" loading="lazy">
+<a class="vc-marca" href="/"><img src="/img/logo-isotipo-160.webp" width="160" height="98" alt="" aria-hidden="true" loading="lazy">
 <span class="vc-marca__nombre">Cerrajeros <span>Vicálvaro</span></span></a>
 <a class="vc-boton-accion" href="tel:+34919932680" data-vc-origen="pie"><span class="vc-busca" aria-hidden="true"></span><span class="vc-boton-accion__texto">Llamar ahora <span class="vc-telefono">919 93 26 80</span></span></a>
+<img class="vc-sello-cuadrado" src="/img/logo-2x2-grid-192.webp" width="192" height="192" alt="Sello gráfico en cuadrícula de llave y ganzúas" loading="lazy" decoding="async">
 </div>
 <nav aria-label="Servicios">
 <p class="vc-pie-pagina__titulo">Servicios</p>
