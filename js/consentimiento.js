@@ -1,9 +1,11 @@
-/* Único JavaScript del sitio: aviso de cookies + Google Analytics 4 (Consent Mode v2).
-   gtag.js NO se descarga hasta que la persona pulsa «Aceptar». */
+/* Único JavaScript del sitio: aviso de cookies + Google Tag Manager (Consent Mode v2).
+   El contenedor NO se descarga hasta que la persona pulsa «Aceptar».
+   Al editar este archivo, sube ?v= en los HTML. */
 (function () {
   'use strict';
 
-  var ID_GA4 = '[[ID_GA4_G_XXXXXXXXXX]]';
+  var ID_GTM = 'GTM-TZN7RP75';
+  var ID_GA4 = 'G-S57H9PPH2Q'; // propiedad que activa el contenedor; solo se usa para apagarla
   var CLAVE = 'vc-consentimiento';
   var CADUCIDAD = 1000 * 60 * 60 * 24 * 730; // 24 meses
   var aviso = document.getElementById('vc-aviso-cookies');
@@ -31,16 +33,13 @@
   }
 
   function activar() {
-    if (!/^G-[A-Z0-9]+$/.test(ID_GA4)) return; // sin ID real no se carga nada
-    window['ga-disable-' + ID_GA4] = false;
     gtag('consent', 'update', { analytics_storage: 'granted' }); // la publicidad sigue denegada
     if (cargado) return;
     cargado = true;
     gtag('js', new Date());
-    gtag('config', ID_GA4);
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID_GA4;
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + ID_GTM;
     document.head.appendChild(s);
   }
 
@@ -55,6 +54,7 @@
         document.cookie = nombre + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
       });
     });
+    if (cargado) location.reload(); // descarga de memoria el contenedor ya activo
   }
 
   document.addEventListener('click', function (e) {

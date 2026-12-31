@@ -1,36 +1,36 @@
 RewriteEngine On
 
-# Forzar HTTPS sin www
-RewriteCond %{HTTPS} !=on [OR]
-RewriteCond %{HTTP_HOST} ^www\.cerrajerosvicalvaro\.es$ [NC]
-RewriteRule ^(.*)$ https://cerrajerosvicalvaro.es/$1 [R=301,L]
-
 # Servicios antiguos
-RewriteRule ^servicios/apertura-de-puertas-por-cerrajeros-vicalvaro/?$ /apertura-de-puertas/ [R=301,L]
-RewriteRule ^servicios/cambio-e-instalacion-de-cerraduras-de-seguridad-por-cerrajeros-vicalvaro/?$ /cambio-cerraduras-bombines/ [R=301,L]
-RewriteRule ^servicios/cambio-de-bombines-y-cilindros-en-cerraduras-vicalvaro/?$ /cambio-cerraduras-bombines/ [R=301,L]
+RewriteRule ^servicios/apertura-de-puertas-por-cerrajeros-vicalvaro/?$ https://www.cerrajerosvicalvaro.es/apertura-de-puertas/ [R=301,L]
+RewriteRule ^servicios/cambio-e-instalacion-de-cerraduras-de-seguridad-por-cerrajeros-vicalvaro/?$ https://www.cerrajerosvicalvaro.es/cambio-cerraduras-bombines/ [R=301,L]
+RewriteRule ^servicios/cambio-de-bombines-y-cilindros-en-cerraduras-vicalvaro/?$ https://www.cerrajerosvicalvaro.es/cambio-cerraduras-bombines/ [R=301,L]
 
 # Contacto antiguo
-RewriteRule ^contactar\.html$ /contacto/ [R=301,L]
+RewriteRule ^contactar\.html$ https://www.cerrajerosvicalvaro.es/contacto/ [R=301,L]
 
 # Páginas legales antiguas
-RewriteRule ^legal/aviso-legal(/|\.html)?$ /aviso-legal.html [R=301,L]
-RewriteRule ^legal/politica-privacidad-legal(/|\.html)?$ /politica-privacidad.html [R=301,L]
-RewriteRule ^legal/politica-cookies-legal(/|\.html)?$ /politica-cookies.html [R=301,L]
+RewriteRule ^legal/aviso-legal(/|\.html)?$ https://www.cerrajerosvicalvaro.es/aviso-legal.html [R=301,L]
+RewriteRule ^legal/politica-privacidad-legal(/|\.html)?$ https://www.cerrajerosvicalvaro.es/politica-privacidad.html [R=301,L]
+RewriteRule ^legal/politica-cookies-legal(/|\.html)?$ https://www.cerrajerosvicalvaro.es/politica-cookies.html [R=301,L]
 
 # Artículos del blog (SIEMPRE antes de /blog/)
-RewriteRule ^blog/cerrajeros-para-comunidades-de-vecinos-en-madrid-servicios-mas-solicitados-vicalvaro/?$ /valderrivas/ [R=301,L]
-RewriteRule ^blog/como-evitar-robos-en-pisos-y-chalets-de-madrid-reforzando-la-cerradura-vicalvaro/?$ /cerrojos-seguridad/ [R=301,L]
-RewriteRule ^blog/cuanto-tarda-un-cerrajero-urgente-en-llegar-en-madrid-vicalvaro/?$ / [R=301,L]
-RewriteRule ^blog/que-hacer-si-la-llave-se-rompe-dentro-de-la-cerradura-en-madrid-vicalvaro/?$ /apertura-de-puertas/ [R=301,L]
-RewriteRule ^blog/cerraduras-inteligentes-en-madrid-ventajas-inconvenientes-y-precio-vicalvaro/?$ /cambio-cerraduras-bombines/ [R=301,L]
+RewriteRule ^blog/cerrajeros-para-comunidades-de-vecinos-en-madrid-servicios-mas-solicitados-vicalvaro/?$ https://www.cerrajerosvicalvaro.es/valderrivas/ [R=301,L]
+RewriteRule ^blog/como-evitar-robos-en-pisos-y-chalets-de-madrid-reforzando-la-cerradura-vicalvaro/?$ https://www.cerrajerosvicalvaro.es/cerrojos-seguridad/ [R=301,L]
+RewriteRule ^blog/cuanto-tarda-un-cerrajero-urgente-en-llegar-en-madrid-vicalvaro/?$ https://www.cerrajerosvicalvaro.es/ [R=301,L]
+RewriteRule ^blog/que-hacer-si-la-llave-se-rompe-dentro-de-la-cerradura-en-madrid-vicalvaro/?$ https://www.cerrajerosvicalvaro.es/apertura-de-puertas/ [R=301,L]
+RewriteRule ^blog/cerraduras-inteligentes-en-madrid-ventajas-inconvenientes-y-precio-vicalvaro/?$ https://www.cerrajerosvicalvaro.es/cambio-cerraduras-bombines/ [R=301,L]
 
 # Índice del blog (al final)
-RewriteRule ^blog/?$ / [R=301,L]
+RewriteRule ^blog/?$ https://www.cerrajerosvicalvaro.es/ [R=301,L]
 
 # Evitar duplicados /index.html
 RewriteCond %{THE_REQUEST} \s/(.*/)?index\.html[\s?] [NC]
-RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+RewriteRule ^(.*/)?index\.html$ https://www.cerrajerosvicalvaro.es/$1 [R=301,L]
+
+# Forzar HTTPS con www (al final: así las URLs antiguas llegan a su destino en un solo salto)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^cerrajerosvicalvaro\.es$ [NC]
+RewriteRule ^(.*)$ https://www.cerrajerosvicalvaro.es/$1 [R=301,L]
 
 # Servidor
 DirectoryIndex index.html
@@ -50,7 +50,7 @@ AddType image/webp .webp
 </IfModule>
 
 <IfModule mod_headers.c>
-  # Caché: CSS y JS se versionan con ?v=1 en los HTML; súbelo cuando los edites.
+  # Caché: CSS y JS se versionan con ?v= en los HTML; súbelo cuando los edites.
   Header set Cache-Control "public, max-age=600"
   <FilesMatch "\.(css|js|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
@@ -59,7 +59,7 @@ AddType image/webp .webp
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 
-  # Seguridad. La CSP solo autoriza recursos propios, Google Analytics y el iframe de Google Maps.
+  # Seguridad. La CSP solo autoriza recursos propios, Google Tag Manager, Analytics y el iframe de Google Maps.
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
