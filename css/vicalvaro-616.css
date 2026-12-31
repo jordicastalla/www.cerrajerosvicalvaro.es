@@ -1,0 +1,378 @@
+/* ==========================================================================
+   Cerrajeros Vicálvaro · hoja única «Escarlata 616»
+   Al editar este archivo, sube el número de versión (?v=1) en los HTML:
+   el servidor lo guarda en caché un año.
+   ========================================================================== */
+
+/* 1. Tipografías ----------------------------------------------------------- */
+@font-face { font-family: "Goldman"; src: url("fuentes/goldman-es.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; src: url("fuentes/familjen-grotesk-es.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Martian Mono"; src: url("fuentes/martian-mono-es.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: "Knewave"; src: url("fuentes/knewave-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+/* Sustitutas con métricas ajustadas: evitan saltos de maquetación (CLS). */
+@font-face { font-family: "Goldman-previa"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); font-weight: 700; size-adjust: 114.2%; ascent-override: 78.8%; descent-override: 26.3%; line-gap-override: 0%; }
+@font-face { font-family: "Familjen-previa"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 94%; ascent-override: 109%; descent-override: 23.9%; line-gap-override: 0%; }
+@font-face { font-family: "Martian-previa"; src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"); size-adjust: 116.6%; ascent-override: 85.8%; descent-override: 17.2%; line-gap-override: 0%; }
+
+/* 2. Fundamentos ----------------------------------------------------------- */
+:root {
+  --vc-carmesi: #D61F3C;
+  --vc-cian-94: #0095D9;
+  --vc-tinta: #0E0F14;
+  --vc-papel-grapa: #F4EFE2;
+  --vc-groc-portada: #FFD21F;
+  --vc-asfalt: #1E222D;
+  --vc-blanco-vineta: #FFFDF6;
+
+  --vc-titulares: "Goldman", "Goldman-previa", Arial, sans-serif;
+  --vc-cuerpo: "Familjen Grotesk", "Familjen-previa", Arial, sans-serif;
+  --vc-datos: "Martian Mono", "Martian-previa", "Courier New", monospace;
+  --vc-sfx: "Knewave", Impact, sans-serif;
+
+  --vc-trazo: 3px solid var(--vc-tinta);
+  --vc-sombra: 6px 6px 0 var(--vc-tinta);
+  --vc-calle: clamp(1.25rem, 0.9rem + 1.6vw, 2rem);
+  --vc-aire: clamp(3rem, 2rem + 4.5vw, 5.5rem);
+  --vc-estrella: polygon(50% 0, 57% 17%, 71% 4%, 71% 22%, 89% 14%, 82% 31%, 100% 34%, 86% 46%, 100% 59%, 83% 62%, 92% 80%, 74% 76%, 73% 95%, 59% 82%, 50% 100%, 42% 82%, 27% 95%, 27% 76%, 8% 81%, 18% 62%, 0 58%, 14% 46%, 0 33%, 19% 31%, 11% 13%, 30% 22%, 30% 4%, 43% 17%);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 6rem; }
+body {
+  margin: 0;
+  background: var(--vc-papel-grapa);
+  color: var(--vc-tinta);
+  font: 400 1.0625rem/1.6 var(--vc-cuerpo);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 2px; text-decoration-color: var(--vc-carmesi); text-underline-offset: 3px; }
+a:hover { background: var(--vc-groc-portada); color: var(--vc-tinta); }
+:focus-visible { outline: 3px solid var(--vc-cian-94); outline-offset: 3px; }
+strong { font-weight: 700; }
+
+h1, h2, h3, .vc-rotulo {
+  font-family: var(--vc-titulares);
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+h1, h2, .vc-rotulo { text-transform: uppercase; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.4rem, 1.05rem + 1.75vw, 2.35rem); }
+h3 { font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.2; }
+
+.vc-ancho { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+.vc-tramo { padding-block: var(--vc-aire); }
+.vc-saltar { position: absolute; left: -999px; z-index: 60; padding: 0.75rem 1rem; background: var(--vc-groc-portada); font-weight: 700; }
+.vc-saltar:focus { left: 1rem; top: 1rem; }
+
+/* 3. Grapa superior y cabecera --------------------------------------------- */
+.vc-grapa-superior {
+  background: var(--vc-asfalt);
+  color: var(--vc-papel-grapa);
+  font: 500 0.6875rem/1.5 var(--vc-datos);
+  letter-spacing: 0.02em;
+}
+.vc-grapa-superior .vc-ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem; padding-block: 0.4rem; }
+
+.vc-cabecera { background: var(--vc-papel-grapa); border-bottom: var(--vc-trazo); }
+.vc-cabecera__fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; }
+.vc-marca { display: inline-flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+.vc-marca:hover { background: none; }
+.vc-marca img { width: 80px; height: auto; }
+.vc-marca__nombre { font: 700 1.0625rem/1.05 var(--vc-titulares); text-transform: uppercase; }
+.vc-marca__nombre span { display: block; color: var(--vc-carmesi); font-size: 1.25em; }
+.vc-pie-pagina .vc-marca__nombre span { color: var(--vc-groc-portada); }
+.vc-cabecera__llamada { display: none; }
+
+.vc-boton-menu {
+  padding: 0.7rem 0.9rem;
+  border: var(--vc-trazo);
+  background: var(--vc-groc-portada);
+  color: var(--vc-tinta);
+  font: 700 0.875rem/1 var(--vc-titulares);
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 var(--vc-tinta);
+  cursor: pointer;
+}
+.vc-boton-menu:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--vc-tinta); }
+
+/* Menú: pestañas en escritorio; en móvil, panel nativo «popover» (sin JS). */
+.vc-pestanas { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; background: var(--vc-papel-grapa); color: inherit; }
+.vc-pestanas ul { list-style: none; display: grid; }
+.vc-pestanas a {
+  display: block;
+  padding: 0.85rem 1rem;
+  border-bottom: 2px solid var(--vc-tinta);
+  font-weight: 700;
+  text-decoration: none;
+}
+.vc-pestanas a[aria-current] { background: var(--vc-cian-94); }
+
+@media (max-width: 74.99rem) {
+  @supports selector(:popover-open) {
+    .vc-pestanas { position: fixed; inset: auto 1rem 5.5rem; width: auto; max-height: 75vh; overflow: auto; border: var(--vc-trazo); box-shadow: var(--vc-sombra); }
+    .vc-pestanas::backdrop { background: rgb(14 15 20 / 0.7); }
+    .vc-pestanas li:last-child a { border-bottom: 0; }
+  }
+  @supports not selector(:popover-open) {
+    .vc-boton-menu { display: none; }
+  }
+}
+@media (min-width: 75rem) {
+  .vc-cabecera { position: sticky; top: 0; z-index: 20; }
+  .vc-boton-menu { display: none; }
+  .vc-cabecera__llamada { display: block; }
+  .vc-pestanas { display: block; position: static; height: auto; overflow: visible; border-top: 2px solid var(--vc-tinta); }
+  .vc-pestanas ul { display: flex; width: min(100% - 2rem, 76rem); margin-inline: auto; border-left: 2px solid var(--vc-tinta); }
+  .vc-pestanas li { flex: 1 1 auto; }
+  .vc-pestanas a { height: 100%; padding: 0.55rem 0.5rem; border: 0; border-right: 2px solid var(--vc-tinta); font-size: 0.9375rem; text-align: center; white-space: nowrap; }
+}
+
+/* 4. Botón de llamada y busca de 24 h -------------------------------------- */
+.vc-boton-accion {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 3.5rem;
+  max-width: 100%;
+  border: var(--vc-trazo);
+  background: var(--vc-carmesi);
+  color: #fff;
+  font: 700 1.0625rem/1.15 var(--vc-titulares);
+  text-decoration: none;
+  box-shadow: var(--vc-sombra);
+  transition: transform 90ms steps(2), box-shadow 90ms steps(2);
+}
+.vc-boton-accion:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--vc-tinta); background: var(--vc-carmesi); color: #fff; }
+.vc-boton-accion:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--vc-tinta); }
+.vc-boton-accion__texto { display: grid; align-content: center; gap: 0.25rem; padding: 0.6rem 1.1rem; min-width: 0; }
+.vc-telefono { font-family: var(--vc-datos); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.vc-boton-accion .vc-telefono { font-size: 0.875rem; }
+.vc-boton-accion--grande { font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem); }
+.vc-boton-accion--grande .vc-telefono { font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.2rem); }
+
+.vc-busca { flex: none; display: grid; justify-items: center; align-content: center; gap: 0.35rem; padding: 0 0.7rem; background: var(--vc-tinta); color: var(--vc-papel-grapa); }
+.vc-busca::before { content: ""; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: #FF3B3B; animation: vc-led 1.1s steps(2, jump-none) infinite; }
+.vc-busca::after { content: "24H"; font: 700 0.625rem/1 var(--vc-datos); }
+@keyframes vc-led { from { opacity: 1; } to { opacity: 0.2; } }
+
+/* Barra fija de llamada en móvil y tableta. */
+.vc-barra-llamada { position: fixed; inset: auto 0 0; z-index: 30; display: flex; align-items: stretch; min-height: 4rem; padding-bottom: env(safe-area-inset-bottom); border-top: var(--vc-trazo); background: var(--vc-carmesi); color: #fff; font: 700 1.125rem/1.15 var(--vc-titulares); text-decoration: none; }
+.vc-barra-llamada:hover { background: var(--vc-carmesi); color: #fff; }
+.vc-barra-llamada .vc-telefono { font-size: 0.875rem; }
+@media (min-width: 75rem) {
+  .vc-barra-llamada { display: none; }
+}
+
+/* 5. Viñetas, cartelas, estallidos y tramas -------------------------------- */
+.vc-vineta { border: var(--vc-trazo); background: var(--vc-blanco-vineta); box-shadow: var(--vc-sombra); padding: clamp(1.15rem, 0.9rem + 1.2vw, 1.9rem); }
+
+.vc-cartela { display: inline-block; padding: 0.4rem 0.75rem; border: 2px solid var(--vc-tinta); background: var(--vc-groc-portada); font-weight: 500; font-size: 0.9375rem; line-height: 1.35; }
+
+/* Hueco de ilustración. Al insertar el <img> de la fase 2, la onomatopeya pasa sola a la esquina. */
+.vc-vineta-img { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border: var(--vc-trazo); box-shadow: var(--vc-sombra); overflow: hidden; background: repeating-conic-gradient(from 3deg at 50% 50%, rgb(255 255 255 / 0.28) 0 6deg, transparent 6deg 14deg), var(--vc-cian-94); }
+.vc-vineta-img::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, rgb(14 15 20 / 0.28) 1.6px, transparent 1.9px) 0 0 / 10px 10px; -webkit-mask-image: linear-gradient(20deg, #000, transparent 55%); mask-image: linear-gradient(20deg, #000, transparent 55%); pointer-events: none; }
+.vc-vineta-img > img { width: 100%; height: 100%; object-fit: cover; }
+.vc-vineta-img--carmesi { background: repeating-conic-gradient(from 8deg at 36% 62%, rgb(255 210 31 / 0.55) 0 5deg, transparent 5deg 15deg), var(--vc-carmesi); }
+.vc-vineta-img--groc { background: repeating-conic-gradient(from 0deg at 60% 40%, rgb(255 255 255 / 0.6) 0 6deg, transparent 6deg 13deg), var(--vc-groc-portada); }
+.vc-vineta-img--asfalt { background: repeating-conic-gradient(from 5deg at 50% 78%, rgb(0 149 217 / 0.6) 0 5deg, transparent 5deg 14deg), var(--vc-asfalt); }
+
+.vc-onomatopeya { position: relative; z-index: 1; display: grid; place-items: center; width: min(82%, 21rem); aspect-ratio: 1.35; font: 400 clamp(2.25rem, 1.4rem + 4vw, 3.9rem)/1 var(--vc-sfx); transform: rotate(-9deg); isolation: isolate; }
+.vc-onomatopeya::before, .vc-onomatopeya::after { content: ""; position: absolute; z-index: -1; clip-path: var(--vc-estrella); }
+.vc-onomatopeya::before { inset: 0; background: var(--vc-tinta); }
+.vc-onomatopeya::after { inset: 7px 9px; background: var(--vc-groc-portada); }
+.vc-vineta-img--groc .vc-onomatopeya::after { background: var(--vc-blanco-vineta); }
+.vc-vineta-img:has(img) > .vc-onomatopeya { position: absolute; right: 2%; bottom: 3%; width: 38%; font-size: clamp(1.1rem, 0.9rem + 1vw, 1.7rem); }
+
+/* 6. Cinta de barrios (texto decorativo generado: no repite palabras clave en el HTML) */
+.vc-cinta-90s { overflow: hidden; border-block: var(--vc-trazo); background: var(--vc-groc-portada); white-space: nowrap; font: 700 0.9375rem/1 var(--vc-titulares); }
+.vc-cinta-90s__pista { display: inline-flex; padding-block: 0.7rem; animation: vc-cinta 38s linear infinite; }
+.vc-cinta-90s__pista::before, .vc-cinta-90s__pista::after { content: "VICÁLVARO · VALDEBERNARDO · VALDERRIVAS · EL CAÑAVERAL · APERTURA 24H · VICÁLVARO · VALDEBERNARDO · VALDERRIVAS · EL CAÑAVERAL · APERTURA 24H ·\00a0"; }
+.vc-cinta-90s:hover .vc-cinta-90s__pista { animation-play-state: paused; }
+@keyframes vc-cinta { to { transform: translateX(-50%); } }
+
+/* 7. Portada --------------------------------------------------------------- */
+.vc-portada { position: relative; overflow: hidden; background: radial-gradient(circle, rgb(214 31 60 / 0.2) 1.5px, transparent 1.8px) 0 0 / 11px 11px, var(--vc-papel-grapa); }
+.vc-portada::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, var(--vc-papel-grapa) 45%, transparent 90%); }
+.vc-portada__rejilla { position: relative; display: grid; gap: clamp(1.75rem, 1rem + 3vw, 3.5rem); padding-block: clamp(1.5rem, 1rem + 2.5vw, 3.5rem) clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+.vc-portada__texto { display: grid; justify-items: start; align-content: center; gap: 1.1rem; min-width: 0; }
+.vc-portada h1 { font-size: clamp(1.7rem, 1.05rem + 3vw, 3.3rem); line-height: 1; }
+.vc-portada--inicio h1 { font-size: clamp(2.2rem, 1.1rem + 5.2vw, 4.6rem); line-height: 0.95; }
+.vc-portada--inicio h1 span { color: var(--vc-carmesi); }
+.vc-entradilla { max-width: 38rem; font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); line-height: 1.5; }
+.vc-ventajas { list-style: none; display: grid; gap: 0.35rem; font-weight: 500; }
+.vc-ventajas li { display: flex; gap: 0.6rem; }
+.vc-ventajas li::before { content: ""; flex: none; width: 0.7rem; height: 0.7rem; margin-top: 0.5rem; background: var(--vc-carmesi); border: 2px solid var(--vc-tinta); transform: rotate(45deg); }
+
+.vc-escena { position: relative; align-self: center; margin-right: 6px; }
+.vc-escena .vc-vineta-img { aspect-ratio: 5 / 4; }
+.vc-escena .vc-vineta-img > .vc-emblema { position: relative; z-index: 1; width: 90%; height: auto; object-fit: contain; }
+.vc-sello { position: absolute; z-index: 2; display: grid; place-content: center; text-align: center; border: var(--vc-trazo); background: var(--vc-groc-portada); }
+.vc-sello--aniversario { left: -0.4rem; bottom: -1.2rem; padding: 0.55rem 0.8rem; transform: rotate(-4deg); font: 500 0.6875rem/1.35 var(--vc-datos); }
+.vc-sello--aniversario b { display: block; font: 400 1.7rem/1 var(--vc-sfx); }
+.vc-sello--24h { right: -0.4rem; top: -1.4rem; width: 6.5rem; aspect-ratio: 1; border: 0; background: var(--vc-tinta); clip-path: var(--vc-estrella); font: 400 1.65rem/1 var(--vc-sfx); transform: rotate(9deg); isolation: isolate; }
+.vc-sello--24h::before { content: ""; position: absolute; inset: 5px; z-index: -1; background: var(--vc-groc-portada); clip-path: var(--vc-estrella); }
+
+.vc-migas ol { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; font-size: 0.875rem; }
+.vc-migas li + li::before { content: "/"; margin-inline: 0.5rem; }
+.vc-migas li { padding-block: 0.25rem; }
+
+@media (max-width: 47.99rem) {
+  .vc-portada .vc-vineta-img { aspect-ratio: 16 / 10; }
+}
+@media (min-width: 48rem) and (max-width: 59.99rem) {
+  .vc-portada--inicio h1 { font-size: 2.9rem; }
+  .vc-sello--aniversario { bottom: -3.75rem; }
+}
+@media (min-width: 48rem) {
+  .vc-portada__rejilla { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+/* 8. Bloques de contenido -------------------------------------------------- */
+.vc-intro { max-width: 46rem; display: grid; gap: 1rem; margin-bottom: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); }
+
+.vc-urgencias { background: radial-gradient(ellipse at 50% 120%, transparent 35%, var(--vc-asfalt) 75%), repeating-conic-gradient(from 0deg at 50% 118%, rgb(0 149 217 / 0.35) 0 2.5deg, transparent 2.5deg 7deg), var(--vc-asfalt); color: var(--vc-papel-grapa); }
+.vc-tira { list-style: none; counter-reset: vc-paso; display: grid; gap: var(--vc-calle); }
+.vc-tira > li { counter-increment: vc-paso; position: relative; display: grid; align-content: start; gap: 0.6rem; padding: 2.9rem 1.25rem 1.4rem; border: var(--vc-trazo); background: var(--vc-blanco-vineta); color: var(--vc-tinta); box-shadow: 6px 6px 0 var(--vc-carmesi); }
+.vc-tira > li::before { content: counter(vc-paso); position: absolute; left: -3px; top: -3px; min-width: 2.3rem; padding: 0.4rem 0.6rem; border: var(--vc-trazo); background: var(--vc-groc-portada); font: 700 1rem/1 var(--vc-datos); text-align: center; }
+.vc-articulo .vc-tira > li { box-shadow: var(--vc-sombra); }
+
+.vc-rejilla-vinetas { display: grid; gap: var(--vc-calle); }
+.vc-tarjeta-servicio, .vc-tarjeta-barrio { position: relative; display: grid; align-content: start; gap: 0.6rem; padding: 5.4rem 1.4rem 1.6rem; border: var(--vc-trazo); background: var(--vc-blanco-vineta); box-shadow: var(--vc-sombra); transition: transform 90ms steps(2), box-shadow 90ms steps(2); }
+.vc-tarjeta-servicio { background: linear-gradient(transparent 1rem, var(--vc-blanco-vineta) 5rem), radial-gradient(circle, var(--vc-carmesi) 2.4px, transparent 2.8px) 0 0 / 12px 12px, var(--vc-blanco-vineta); }
+.vc-tarjeta-barrio { background: linear-gradient(transparent 1rem, var(--vc-cian-94) 5rem), radial-gradient(circle, var(--vc-tinta) 2.2px, transparent 2.6px) 0 0 / 12px 12px, var(--vc-cian-94); }
+.vc-tarjeta-servicio h3, .vc-tarjeta-barrio h3 { font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem); text-transform: uppercase; }
+.vc-tarjeta-servicio a, .vc-tarjeta-barrio a { text-decoration-color: currentcolor; }
+.vc-tarjeta-servicio a:hover, .vc-tarjeta-barrio a:hover { background: none; }
+.vc-tarjeta-servicio a::after, .vc-tarjeta-barrio a::after { content: ""; position: absolute; inset: 0; }
+.vc-tarjeta-servicio::after, .vc-tarjeta-barrio::after { content: attr(data-vc-sfx); position: absolute; right: 0.9rem; top: 0.9rem; padding: 0.35rem 0.8rem; border: var(--vc-trazo); background: var(--vc-groc-portada); font: 400 1.6rem/1 var(--vc-sfx); transform: rotate(7deg) scale(0); transition: transform 120ms steps(3); pointer-events: none; }
+@media (hover: hover) {
+  .vc-tarjeta-servicio:hover, .vc-tarjeta-barrio:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--vc-tinta); }
+  .vc-tarjeta-servicio:hover::after, .vc-tarjeta-barrio:hover::after { transform: rotate(7deg) scale(1); }
+}
+.vc-tarjeta-servicio:focus-within::after, .vc-tarjeta-barrio:focus-within::after { transform: rotate(7deg) scale(1); }
+
+/* Fichas término / explicación */
+.vc-fichas { display: grid; border: var(--vc-trazo); background: var(--vc-blanco-vineta); box-shadow: var(--vc-sombra); }
+.vc-fichas > div { display: grid; gap: 0.3rem; padding: 1.05rem 1.25rem; }
+.vc-fichas > div + div { border-top: 2px solid var(--vc-tinta); }
+.vc-fichas dt { font: 700 1rem/1.3 var(--vc-titulares); }
+
+.vc-ficha-distrito { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: var(--vc-trazo); background: var(--vc-asfalt); color: var(--vc-papel-grapa); box-shadow: var(--vc-sombra); }
+.vc-ficha-distrito > div { padding: 0.9rem 1rem; border: 1px solid rgb(244 239 226 / 0.25); }
+.vc-ficha-distrito dt { font-size: 0.875rem; line-height: 1.35; }
+.vc-ficha-distrito dd { margin-top: 0.3rem; font: 700 1.0625rem/1.35 var(--vc-datos); color: var(--vc-groc-portada); font-variant-numeric: tabular-nums; }
+
+.vc-dos-columnas { display: grid; gap: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
+.vc-dos-columnas > * { min-width: 0; align-self: start; }
+.vc-pila { display: grid; gap: var(--vc-calle); }
+.vc-pila .vc-vineta-img { aspect-ratio: 16 / 9; }
+.vc-pila .vc-onomatopeya { width: min(66%, 17rem); font-size: clamp(1.7rem, 1.2rem + 2vw, 2.5rem); }
+.vc-texto { display: grid; gap: 1rem; max-width: 42rem; }
+
+.vc-franja { background: var(--vc-blanco-vineta); border-block: var(--vc-trazo); }
+
+@media (min-width: 48rem) {
+  .vc-tira { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vc-tira--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vc-rejilla-vinetas--servicios { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .vc-rejilla-vinetas--servicios > :nth-child(4n + 1), .vc-rejilla-vinetas--servicios > :nth-child(4n) { grid-column: span 7; }
+  .vc-rejilla-vinetas--servicios > :nth-child(4n + 2), .vc-rejilla-vinetas--servicios > :nth-child(4n + 3) { grid-column: span 5; }
+  .vc-rejilla-vinetas--barrios { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vc-fichas > div { grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 1.5rem; }
+}
+@media (min-width: 60rem) {
+  .vc-dos-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 9. Preguntas ------------------------------------------------------------- */
+.vc-preguntas { display: grid; gap: 0.9rem; max-width: 52rem; }
+.vc-preguntas h2 { margin-bottom: 0.6rem; }
+.vc-bocadillo { border: var(--vc-trazo); background: var(--vc-blanco-vineta); }
+.vc-bocadillo summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.95rem 1.15rem; font-weight: 700; font-size: 1.0938rem; line-height: 1.35; cursor: pointer; list-style: none; }
+.vc-bocadillo summary::-webkit-details-marker { display: none; }
+.vc-bocadillo summary::after { content: "+"; flex: none; width: 1.75rem; border: 2px solid var(--vc-tinta); background: var(--vc-groc-portada); font: 700 1.1rem/1.5rem var(--vc-datos); text-align: center; }
+.vc-bocadillo[open] { box-shadow: var(--vc-sombra); }
+.vc-bocadillo[open] summary { border-bottom: 2px solid var(--vc-tinta); }
+.vc-bocadillo[open] summary::after { content: "–"; background: var(--vc-cian-94); }
+.vc-bocadillo__respuesta { display: grid; gap: 0.75rem; padding: 1rem 1.15rem 1.2rem; max-width: 44rem; }
+.vc-bocadillo__respuesta ul, .vc-lista { padding-left: 1.15rem; display: grid; gap: 0.4rem; }
+.vc-lista li::marker, .vc-bocadillo__respuesta li::marker { color: var(--vc-carmesi); }
+
+@media (min-width: 60rem) {
+  .vc-preguntas--ancha { max-width: none; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 3.25rem; }
+  .vc-preguntas--ancha h2 { grid-row: 1 / span 6; }
+  .vc-preguntas--ancha .vc-bocadillo { grid-column: 2; }
+}
+
+/* 10. Páginas interiores --------------------------------------------------- */
+.vc-cuerpo { display: grid; gap: clamp(2.5rem, 2rem + 2vw, 3.5rem); padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+.vc-articulo { display: grid; gap: clamp(2.5rem, 2rem + 2.2vw, 4rem); min-width: 0; }
+.vc-articulo > section { display: grid; gap: 1.1rem; }
+.vc-articulo > section > p, .vc-articulo > section > .vc-lista { max-width: 42rem; }
+.vc-lateral { min-width: 0; }
+.vc-lateral__ficha { display: grid; gap: 0.9rem; justify-items: start; background: var(--vc-groc-portada); }
+.vc-lateral__ficha .vc-rotulo { font-size: 1.2rem; }
+.vc-lateral__ficha ul { padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+.vc-aviso { border-left: 10px solid var(--vc-carmesi); }
+.vc-aviso p + p { margin-top: 0.6rem; }
+@media (min-width: 75rem) {
+  .vc-cuerpo { grid-template-columns: minmax(0, 1fr) 20.5rem; gap: 4rem; }
+  .vc-lateral__ficha { position: sticky; top: 9rem; }
+}
+
+.vc-telefono-gigante { display: inline-block; font-size: clamp(1.35rem, 0.8rem + 3.2vw, 3rem); line-height: 1.15; text-decoration-thickness: 4px; }
+
+.vc-cronologia { list-style: none; display: grid; border-left: 6px solid var(--vc-tinta); }
+.vc-cronologia li { position: relative; padding: 0 0 1.5rem 1.5rem; max-width: 42rem; }
+.vc-cronologia li:last-child { padding-bottom: 0; }
+.vc-cronologia li::before { content: ""; position: absolute; left: -14px; top: 0.3rem; width: 22px; height: 22px; border: var(--vc-trazo); background: var(--vc-carmesi); }
+.vc-cronologia b { display: block; font: 700 1.125rem/1.6 var(--vc-datos); }
+
+/* 11. Llamada final y pie -------------------------------------------------- */
+.vc-llamada-final { border-block: var(--vc-trazo); background: linear-gradient(80deg, var(--vc-cian-94) 50%, transparent), radial-gradient(circle, rgb(14 15 20 / 0.3) 2px, transparent 2.4px) 0 0 / 12px 12px, var(--vc-cian-94); }
+.vc-llamada-final .vc-ancho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; padding-block: clamp(2.25rem, 1.8rem + 2vw, 3.5rem); }
+.vc-llamada-final__texto { flex: 1 1 22rem; display: grid; gap: 0.5rem; font-size: 1.125rem; font-weight: 500; }
+.vc-llamada-final .vc-rotulo { font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.4rem); }
+
+.vc-pie-pagina { background: var(--vc-asfalt); color: var(--vc-papel-grapa); padding-block: clamp(2.5rem, 2rem + 2vw, 4rem) calc(5.75rem + env(safe-area-inset-bottom)); }
+@media (min-width: 75rem) { .vc-pie-pagina { padding-bottom: 1.75rem; } }
+.vc-pie-pagina__rejilla { display: grid; gap: 2rem; }
+.vc-pie-pagina__marca { display: grid; gap: 1.1rem; justify-items: start; }
+.vc-pie-pagina__titulo { margin-bottom: 0.4rem; color: var(--vc-groc-portada); font: 700 0.9375rem/1.3 var(--vc-titulares); }
+.vc-pie-pagina ul { list-style: none; }
+.vc-pie-pagina li a, .vc-enlace-boton { display: inline-block; padding-block: 0.35rem; }
+.vc-pie-pagina__legal { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid rgb(244 239 226 / 0.3); font-size: 0.9375rem; }
+.vc-enlace-boton { padding-inline: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline 2px var(--vc-carmesi); text-underline-offset: 3px; cursor: pointer; }
+.vc-enlace-boton:hover { background: var(--vc-groc-portada); color: var(--vc-tinta); }
+@media (min-width: 40rem) { .vc-pie-pagina__rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } .vc-pie-pagina__marca { grid-column: 1 / -1; } }
+@media (min-width: 64rem) { .vc-pie-pagina__rejilla { grid-template-columns: 1.7fr 1fr 1fr 1.2fr; } .vc-pie-pagina__marca { grid-column: auto; } }
+
+/* 12. Aviso de cookies ----------------------------------------------------- */
+.vc-aviso-cookies { position: fixed; z-index: 40; inset: auto 0.75rem calc(4.75rem + env(safe-area-inset-bottom)); display: grid; gap: 0.8rem; max-width: 27rem; padding: 1rem 1.1rem; border: var(--vc-trazo); background: var(--vc-blanco-vineta); box-shadow: var(--vc-sombra); font-size: 0.9375rem; line-height: 1.45; }
+.vc-aviso-cookies[hidden] { display: none; }
+.vc-aviso-cookies__titulo { font: 700 1rem/1.3 var(--vc-titulares); }
+.vc-aviso-cookies__botones { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.vc-aviso-cookies button { min-height: 2.75rem; border: var(--vc-trazo); background: var(--vc-groc-portada); color: var(--vc-tinta); font: 700 0.9375rem/1 var(--vc-titulares); box-shadow: 3px 3px 0 var(--vc-tinta); cursor: pointer; }
+.vc-aviso-cookies button:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--vc-tinta); }
+@media (min-width: 75rem) { .vc-aviso-cookies { inset: auto auto 1.25rem 1.25rem; } }
+
+/* 13. Textos legales ------------------------------------------------------- */
+.vc-legal { max-width: 46rem; display: grid; gap: 1.1rem; padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+.vc-legal h1 { font-size: clamp(1.6rem, 1.2rem + 2vw, 2.6rem); }
+.vc-legal h2 { margin-top: 1rem; font-size: 1.25rem; text-transform: none; }
+.vc-tabla-ancha { overflow-x: auto; border: var(--vc-trazo); background: var(--vc-blanco-vineta); }
+.vc-tabla-ancha table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: 0.9375rem; }
+.vc-tabla-ancha th, .vc-tabla-ancha td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--vc-tinta); text-align: left; vertical-align: top; }
+.vc-tabla-ancha code { font: 500 0.8125rem/1.4 var(--vc-datos); }
+
+/* 14. Movimiento reducido e impresión -------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  .vc-barra-llamada, .vc-aviso-cookies, .vc-cinta-90s, .vc-pestanas, .vc-boton-menu { display: none; }
+}
